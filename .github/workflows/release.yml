@@ -69,9 +69,21 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # crates.io accepts a trusted publisher only after a manual first release.
+      - name: Check whether crates.io has this version
+        id: published
+        run: |
+          status="$(curl -s -o /dev/null -w '%{http_code}' -A "strave-sdk-release" "https://crates.io/api/v1/crates/strave/${GITHUB_REF_NAME#v}")"
+          case "$status" in
+            200) echo "exists=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "exists=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "crates.io answered $status" >&2; exit 1 ;;
+          esac
       - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: steps.published.outputs.exists == 'false'
         id: auth
-      - run: cargo publish --locked
+      - if: steps.published.outputs.exists == 'false'
+        run: cargo publish --locked
         working-directory: rust
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
