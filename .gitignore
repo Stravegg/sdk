@@ -1,0 +1,9 @@
+node_modules
+dist
+*.egg-info
+target
+__pycache__
+.venv
+.pytest_cache
+.ruff_cache
+.mypy_cache

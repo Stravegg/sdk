@@ -1,0 +1,7 @@
+{
+	"secret": "whsec_c3RyYXZlLXNhbmRib3gtd2ViaG9vay1zZWNyZXQtdjI=",
+	"id": "whdel_1",
+	"timestamp": 1789756200,
+	"rawBody": "{\"id\":\"whevt_1\",\"type\":\"match.result_accepted\",\"timestamp\":\"2026-09-18T19:10:00.000Z\",\"apiVersion\":\"v2\",\"applicationId\":\"app_1\",\"installationId\":\"inst_1\",\"data\":{\"resourceType\":\"match\",\"resourceId\":\"match_ü\",\"eventId\":\"event_1\",\"revision\":6}}",
+	"signature": "v1,Q6QeIIYF5Ch8YBK6jUCKX1vV9OyzBwGsC3a7qvY8Pdk="
+}

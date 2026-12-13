@@ -1,0 +1,61 @@
+{
+	"name": "@strave/sdk",
+	"version": "0.3.0",
+	"description": "Official SDK for Strave API v2: Rainbow Six Siege tournaments, live data, esports statistics, and webhooks.",
+	"keywords": [
+		"effect",
+		"esports",
+		"r6",
+		"rainbow-six-siege",
+		"sdk",
+		"siege",
+		"strave",
+		"tournaments",
+		"webhooks"
+	],
+	"homepage": "https://strave.gg/docs/api/sdks",
+	"bugs": "https://github.com/Stravegg/sdk/issues",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Stravegg/sdk.git",
+		"directory": "typescript"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./dist/index.js",
+		"./effect": "./dist/effect.js",
+		"./webhooks": "./dist/webhooks.js"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json",
+		"typecheck": "tsc",
+		"test": "vitest run",
+		"prepack": "bun run build"
+	},
+	"devDependencies": {
+		"@effect/vitest": "4.1.4",
+		"@types/node": "^26.6.6",
+		"effect": "4.1.4",
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.1"
+	},
+	"peerDependencies": {
+		"effect": ">=4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"effect": {
+			"optional": true
+		}
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}
